@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar Pelanggan | Toko Mas Istana</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html">TOKO MAS <span>ISTANA</span></a>
+<nav class="nav"><a href="index.html">Dashboard</a><a href="menu.html">Produk</a><a href="tentang.html">Tentang</a><a class="active" href="daftar.html">Daftar Pelanggan</a><a href="cart.html">🛒 Keranjang <span id="cart-count"></span></a></nav></div></header>
+<main class="page-shell"><div class="section-heading"><div class="eyebrow">Pelanggan Toko Mas Istana</div><h1 class="page-title">Daftar Pelanggan</h1>
+<p>Isi data diri terlebih dahulu agar pesanan bisa kami proses dengan mudah.</p></div>
+<section class="panel register-panel"><form id="registerForm" class="register-form">
+<label for="nama">Nama lengkap</label><input id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+<label for="telepon">Nomor WhatsApp</label><input id="telepon" name="telepon" type="tel" required placeholder="Contoh: 0821xxxxxxxx">
+<label for="alamat">Alamat</label><textarea id="alamat" name="alamat" rows="3" required placeholder="Masukkan alamat lengkap"></textarea>
+<button type="submit">Daftar dan Lanjut Memesan</button><p id="registerMessage" class="register-message"></p>
+</form></section></main><footer>© 2026 Toko Mas Istana · Komplek Pasar Glugur No. 19 A, Rantauprapat</footer>
+<script src="script.js"></script><script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const saved=JSON.parse(localStorage.getItem("customer")||"null");
+ if(saved){document.getElementById("nama").value=saved.nama||"";document.getElementById("telepon").value=saved.telepon||"";document.getElementById("alamat").value=saved.alamat||"";}
+ document.getElementById("registerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const customer={nama:document.getElementById("nama").value.trim(),telepon:document.getElementById("telepon").value.trim(),alamat:document.getElementById("alamat").value.trim()};
+  if(!customer.nama||!customer.telepon||!customer.alamat){return;}
+  localStorage.setItem("customer",JSON.stringify(customer));
+  document.getElementById("registerMessage").textContent="Pendaftaran berhasil! Silakan pilih produk yang ingin dipesan.";
+  setTimeout(()=>location.href="menu.html",900);
+ });
+});
+</script></body></html>
